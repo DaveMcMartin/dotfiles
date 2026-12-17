@@ -1,6 +1,5 @@
 " ~/.vimrc — minimal Vim config
 " Plugins: native packages in ~/.vim/pack/plugins/{start,opt} (no manager).
-" Update: for d in ~/.vim/pack/plugins/start/*; git -C $d pull --ff-only; end
 
 " --- Basics ----------------------------------------------------------------
 set nocompatible
