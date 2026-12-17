@@ -1,0 +1,10 @@
+.DS_Store
+*.swp
+*~
+.netrwhist
+undo/
+
+vim/.vim/pack/plugins/start/*
+!vim/.vim/pack/plugins/start/.gitkeep
+vim/.vim/pack/plugins/opt/*
+!vim/.vim/pack/plugins/opt/.gitkeep
