@@ -1,0 +1,151 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 42,
+  "spacing": 8,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "tray",
+    "cpu",
+    "memory",
+    "pulseaudio",
+    "bluetooth",
+    "custom/kb-usb",
+    "custom/kb-gd68",
+    "custom/notifications",
+    "custom/power"
+  ],
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "on-scroll": "cycle"
+  },
+
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 70,
+    "separate-outputs": true
+  },
+
+  "clock": {
+    "format": "\uf017  {:%H:%M}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-monitor": "month",
+      "format": {
+        "months": "<span color='#89b4fa'><b>{}</b></span>",
+        "days": "<span color='#cdd6f4'>{}</span>",
+        "today": "<span background='#89b4fa' color='#11111b'><b>{}</b></span>",
+        "weekdays": "<span color='#a6adc8'><b>{}</b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 6,
+    "show-passive-items": false
+  },
+
+  "cpu": {
+    "interval": 2,
+    "format": "\uf2db  CPU {usage}%",
+    "tooltip": false,
+    "on-click": "ghostty -e btop"
+  },
+
+  "memory": {
+    "interval": 2,
+    "format": "\uf233  RAM {percentage}%",
+    "tooltip-format": "{used:0.1f} GiB / {total:0.1f} GiB",
+    "on-click": "ghostty -e btop"
+  },
+
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "\uf026  Muted",
+    "format-bluetooth": "{icon}  {volume}%",
+    "format-icons": {
+      "headphones": "\uf025",
+      "headset": "\uf025",
+      "hands-free": "\uf025",
+      "speaker": "\uf028",
+      "default": ["\uf026", "\uf027", "\uf028"]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip-format": "{desc}\nScroll to change volume\nClick for mixer\nRight-click to mute"
+  },
+
+  "bluetooth": {
+    "format": "\uf293",
+    "format-connected": "\uf293  {num_connections}",
+    "format-disabled": "\uf293",
+    "format-off": "\uf293",
+    "tooltip-format": "Bluetooth off\nClick to manage devices",
+    "tooltip-format-on": "Bluetooth on\nClick to scan and pair",
+    "tooltip-format-connected": "{num_connections} connected\n\n{device_enumerate}\n\nClick to manage devices",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "setpriv --ambient-caps -all --inh-caps -all -- blueman-manager",
+    "on-click-right": "bluetoothctl power toggle"
+  },
+
+  "custom/kb-usb": {
+    "exec": "sh -c '$HOME/.local/bin/kb-layout status usb'",
+    "return-type": "json",
+    "interval": 1,
+    "signal": 8,
+    "tooltip": true,
+    "on-click": "sh -c '$HOME/.local/bin/kb-layout next usb'"
+  },
+
+  "custom/kb-gd68": {
+    "exec": "sh -c '$HOME/.local/bin/kb-layout status gd68'",
+    "return-type": "json",
+    "interval": 1,
+    "signal": 8,
+    "tooltip": true,
+    "on-click": "sh -c '$HOME/.local/bin/kb-layout next gd68'"
+  },
+
+  "custom/notifications": {
+    "exec": "sh -c '$HOME/.local/bin/notif-count'",
+    "return-type": "json",
+    "format": "{icon}{text}",
+    "format-icons": {
+      "notification": "\uf0f3",
+      "none": "\uf0f3",
+      "dnd-notification": "\uf1f6",
+      "dnd-none": "\uf1f6",
+      "inhibited-notification": "\uf0f3",
+      "inhibited-none": "\uf0f3",
+      "dnd-inhibited-notification": "\uf1f6",
+      "dnd-inhibited-none": "\uf1f6"
+    },
+    "escape": true,
+    "tooltip": true,
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -C -sw",
+    "on-click-middle": "swaync-client -d -sw"
+  },
+
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip": true,
+    "tooltip-format": "Power",
+    "on-click": "sh -c '$HOME/.local/bin/session-menu'"
+  }
+}

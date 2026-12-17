@@ -1,0 +1,10 @@
+#!/bin/sh
+# Turn Mozc on or off for the focused app.
+# Do not select a keyboard-* input method: that asks fcitx to replace the
+# per-board layout Hyprland already set.
+if [ "$(fcitx5-remote 2>/dev/null)" = "2" ] && [ "$(fcitx5-remote -n 2>/dev/null)" = "mozc" ]; then
+    fcitx5-remote -c
+else
+    fcitx5-remote -s mozc
+    fcitx5-remote -o
+fi

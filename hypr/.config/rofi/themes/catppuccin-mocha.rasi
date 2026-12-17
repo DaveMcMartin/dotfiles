@@ -1,0 +1,150 @@
+/* Catppuccin Mocha, blue accent. Matches Waybar and hyprtoolkit.conf. */
+
+* {
+    font: "Noto Sans, JetBrainsMono Nerd Font 13";
+
+    bg:          #1e1e2e;
+    mantle:      #181825;
+    surface:     #313244;
+    overlay:     #45475a;
+    text:        #cdd6f4;
+    subtext:     #a6adc8;
+    muted:       #6c7086;
+    accent:      #89b4fa;
+    accent-text: #11111b;
+    pink:        #f38ba8;
+    match:       bold #89b4fa;
+    match-on:    bold #11111b;
+
+    background-color: transparent;
+    text-color:       @text;
+    border-color:     @overlay;
+}
+
+window {
+    transparency: "real";
+    background-color: @bg;
+    border: 2px solid;
+    border-color: @accent;
+    border-radius: 12px;
+    width: 720px;
+    location: center;
+    anchor: center;
+    padding: 10px;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing: 8px;
+    padding: 0;
+    children: [ inputbar, listview, mode-switcher ];
+}
+
+inputbar {
+    background-color: @mantle;
+    text-color: @text;
+    border-radius: 8px;
+    padding: 8px 12px;
+    spacing: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    enabled: true;
+    background-color: transparent;
+    text-color: @accent;
+    padding: 0 2px 0 0;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @text;
+    placeholder: "Search";
+    placeholder-color: @muted;
+    cursor-color: @accent;
+    vertical-align: 0.5;
+}
+
+listview {
+    background-color: transparent;
+    spacing: 4px;
+    padding: 2px 0 0 0;
+    lines: 8;
+    columns: 1;
+    cycle: true;
+    dynamic: false;
+    fixed-height: true;
+    scrollbar: true;
+}
+
+scrollbar {
+    handle-width: 4px;
+    handle-color: @accent;
+    background-color: @surface;
+    border-radius: 8px;
+    handle-rounded-corners: true;
+    margin: 0 0 0 6px;
+}
+
+element {
+    background-color: transparent;
+    text-color: @text;
+    border-radius: 8px;
+    padding: 6px 10px;
+    spacing: 10px;
+    cursor: pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @text;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: @accent-text;
+}
+
+element-icon {
+    size: 22px;
+    background-color: transparent;
+    vertical-align: 0.5;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+    horizontal-align: 0.0;
+    highlight: @match;
+}
+
+element-text selected.normal {
+    highlight: @match-on;
+}
+
+mode-switcher {
+    background-color: transparent;
+    spacing: 6px;
+    padding: 2px 0 0 0;
+}
+
+button {
+    background-color: @surface;
+    text-color: @subtext;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+button selected {
+    background-color: @accent;
+    text-color: @accent-text;
+}
+
+message {
+    background-color: transparent;
+    text-color: @subtext;
+    padding: 4px 2px;
+}

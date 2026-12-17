@@ -1,0 +1,164 @@
+* {
+  font-family: "Noto Sans", "JetBrainsMono Nerd Font";
+  font-size: 12px;
+  font-weight: 500;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: #1e1e2e;
+  border-bottom: 1px solid #45475a;
+  color: #cdd6f4;
+  padding: 0 10px;
+}
+
+window#waybar.hidden {
+  opacity: 0.2;
+}
+
+tooltip {
+  background-color: #181825;
+  border: 1px solid #45475a;
+  border-radius: 10px;
+}
+
+tooltip label {
+  color: #cdd6f4;
+}
+
+#clock,
+#tray,
+#cpu,
+#memory,
+#pulseaudio,
+#bluetooth,
+#custom-kb-usb,
+#custom-kb-gd68,
+#custom-notifications,
+#custom-power {
+  background-color: #313244;
+  border-radius: 8px;
+  padding: 0 10px;
+  margin: 7px 3px;
+  min-height: 28px;
+  font-family: "Symbols Nerd Font", "Noto Sans";
+}
+
+#clock {
+  font-weight: 600;
+  font-feature-settings: "tnum";
+}
+
+#clock:hover {
+  background-color: #45475a;
+}
+
+#window {
+  background-color: transparent;
+  color: #a6adc8;
+  font-size: 13px;
+  padding: 0 10px;
+  margin: 7px 3px;
+}
+
+#workspaces {
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+#workspaces button {
+  background-color: #313244;
+  color: #cdd6f4;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 0 8px;
+  margin: 7px 2px;
+  min-width: 16px;
+  min-height: 28px;
+  font-weight: 500;
+}
+
+#workspaces button:hover {
+  background-color: #45475a;
+  border: none;
+  box-shadow: none;
+}
+
+#workspaces button.active {
+  background-color: #89b4fa;
+  color: #11111b;
+  font-weight: 600;
+}
+
+#workspaces button.urgent {
+  background-color: #f38ba8;
+  color: #11111b;
+  font-weight: 600;
+}
+
+#workspaces button.empty {
+  color: #6c7086;
+}
+
+#tray {
+  padding: 0 8px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+#pulseaudio.muted {
+  color: #f38ba8;
+}
+
+#bluetooth {
+  color: #89b4fa;
+}
+
+#bluetooth.connected {
+  color: #89b4fa;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: #6c7086;
+}
+
+#custom-notifications.unread {
+  color: #89b4fa;
+}
+
+#custom-power {
+  color: #f38ba8;
+}
+
+#custom-kb-usb.abnt2,
+#custom-kb-gd68.abnt2 {
+  color: #fab387;
+}
+
+#custom-kb-usb.us,
+#custom-kb-gd68.us {
+  color: #89b4fa;
+}
+
+#custom-kb-usb.missing,
+#custom-kb-gd68.missing {
+  color: #6c7086;
+}
+
+#custom-kb-usb:hover,
+#custom-kb-gd68:hover,
+#custom-notifications:hover,
+#custom-power:hover,
+#pulseaudio:hover,
+#bluetooth:hover {
+  background-color: #45475a;
+}

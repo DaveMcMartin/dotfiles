@@ -1,3 +1,6 @@
+# Included from config.ghostty via `config-file = keybinds`.
+# This is not Ghostty's main config. Fonts and theme stay in that file.
+
 # send ctrl+a through to tmux
 keybind = ctrl+a>ctrl+a=text:\x01
 

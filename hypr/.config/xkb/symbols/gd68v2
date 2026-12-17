@@ -1,0 +1,12 @@
+// DarkFlash GD68. us(altgr-intl), with the #/~ keycap (xkb <BKSL>).
+// This board has no backtick key. The tilde accent is Right Alt on the # key.
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    include "us(altgr-intl)"
+    name[Group1] = "English (GD68 v2)";
+
+    // #  ~  dead tilde  \
+    key <BKSL> { [ numbersign, asciitilde, dead_tilde, backslash ] };
+    // | moved off that key so the accent can live there.
+    key <AB10> { [ slash, question, questiondown, bar ] };
+};

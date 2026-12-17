@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+choice="$(printf '%s\n' "Lock" "Log out" "Restart" "Shut down" | rofi -dmenu -i -no-custom -p "Power" -theme power)" || exit 0
+[ -n "$choice" ] || exit 0
+
+case "$choice" in
+    Lock)      exec hyprlock ;;
+    "Log out") exec hyprshutdown -t 'Logging out...' ;;
+    Restart)   exec loginctl reboot ;;
+    "Shut down") exec loginctl poweroff ;;
+esac

@@ -1,0 +1,28 @@
+/* Compact power menu. Same Mocha palette, pink accent like the Waybar power pill. */
+
+@import "catppuccin-mocha"
+
+window {
+    width: 320px;
+    border-color: @pink;
+    padding: 10px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+}
+
+prompt {
+    text-color: @pink;
+}
+
+listview {
+    lines: 4;
+    fixed-height: true;
+    scrollbar: false;
+}
+
+element selected.normal {
+    background-color: @pink;
+    text-color: @accent-text;
+}

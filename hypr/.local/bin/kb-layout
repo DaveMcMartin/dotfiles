@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Show or cycle the layout of one physical keyboard.
+
+Usage:
+  kb-layout status usb|gd68
+  kb-layout next usb|gd68
+"""
+
+import json
+import subprocess
+import sys
+
+USB_NAME = "usb-keyboard-usb-keyboard"
+SHORTCUT = "Super+Shift+K"
+
+
+def keyboards():
+    raw = subprocess.check_output(["hyprctl", "devices", "-j"], text=True)
+    return json.loads(raw).get("keyboards") or []
+
+
+def matches(name, which):
+    if which == "usb":
+        return name == USB_NAME
+    if which == "gd68":
+        return "gd68" in name
+    return False
+
+
+def selected(boards, which):
+    return [kb for kb in boards if matches(kb.get("name") or "", which)]
+
+
+def active_parts(kb):
+    layouts = (kb.get("layout") or "").split(",")
+    variants = (kb.get("variant") or "").split(",")
+    index = kb.get("active_layout_index") or 0
+    layout = layouts[index] if index < len(layouts) else (layouts[0] if layouts else "")
+    variant = variants[index] if index < len(variants) else ""
+    keymap = kb.get("active_keymap") or ""
+    return layout, variant, keymap
+
+
+def label_for(kb):
+    layout, variant, keymap = active_parts(kb)
+    if layout == "br" or "Brazil" in keymap:
+        return "ABNT2"
+    if layout in ("us", "gd68", "gd68v2") or keymap.startswith("English"):
+        return "US"
+    return (layout or keymap or "?").upper()
+
+
+def emit(which, boards):
+    found = selected(boards, which)
+    title = "USB keyboard" if which == "usb" else "GD68"
+    if not found:
+        print(json.dumps({
+            "text": "—",
+            "class": "missing",
+            "tooltip": f"{title} is not connected",
+        }))
+        return
+    kb = found[0]
+    text = label_for(kb)
+    _, _, keymap = active_parts(kb)
+    names = ", ".join(item.get("name") or "?" for item in found)
+    print(json.dumps({
+        "text": text,
+        "class": "abnt2" if text == "ABNT2" else "us",
+        "tooltip": (
+            f"{title}\n{names}\n{keymap}\n"
+            f"{SHORTCUT} on this board, or click, to switch"
+        ),
+    }))
+
+
+def cycle(which):
+    boards = keyboards()
+    found = selected(boards, which)
+    for kb in found:
+        name = kb.get("name")
+        if name:
+            subprocess.run(["hyprctl", "switchxkblayout", name, "next"], check=False)
+    # Waybar custom modules use signal 8.
+    subprocess.run(["pkill", "-RTMIN+8", "waybar"], check=False)
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    which = sys.argv[2] if len(sys.argv) > 2 else "usb"
+    if which not in ("usb", "gd68"):
+        print(f"unknown keyboard {which}", file=sys.stderr)
+        return 2
+    if cmd == "next":
+        cycle(which)
+        return 0
+    if cmd != "status":
+        print(f"unknown command {cmd}", file=sys.stderr)
+        return 2
+    emit(which, keyboards())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

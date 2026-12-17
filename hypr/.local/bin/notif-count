@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Turn swaync's waybar stream into a bell label with no trailing zero."""
+
+import json
+import subprocess
+import sys
+
+proc = subprocess.Popen(
+    ["swaync-client", "-swb"],
+    stdout=subprocess.PIPE,
+    text=True,
+)
+
+assert proc.stdout is not None
+for line in proc.stdout:
+    line = line.strip()
+    if not line:
+        continue
+    try:
+        data = json.loads(line)
+    except json.JSONDecodeError:
+        continue
+    try:
+        count = int(data.get("text") or 0)
+    except (TypeError, ValueError):
+        count = 0
+    data["text"] = f"  {count}" if count else ""
+    if not data.get("tooltip"):
+        data["tooltip"] = "Notifications\nClick to open\nRight-click to clear\nMiddle-click for do not disturb"
+    print(json.dumps(data), flush=True)

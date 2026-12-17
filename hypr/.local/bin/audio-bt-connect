@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Connect a headset's A2DP sink profile only, then switch playback to it.
+set -euo pipefail
+
+addr="${1:-}"
+if [[ -z "$addr" ]]; then
+	echo "usage: audio-bt-connect <mac>" >&2
+	exit 1
+fi
+
+path="/org/bluez/hci0/dev_$(echo "$addr" | tr '[:lower:]' '[:upper:]' | tr ':' '_')"
+a2dp_sink="0000110b-0000-1000-8000-00805f9b34fb"
+
+bluetoothctl trust "$addr" >/dev/null || true
+busctl call org.bluez "$path" org.bluez.Device1 Disconnect >/dev/null 2>&1 || true
+sleep 0.6
+# Remote Audio Sink: we send audio, the headset plays it. Skip HFP, which
+# races A2DP on BlueZ 5.88 and leaves the link up with no PipeWire sink.
+if ! busctl call org.bluez "$path" org.bluez.Device1 ConnectProfile s "$a2dp_sink"; then
+	bluetoothctl connect "$addr" || {
+		notify-send -a audio "Audio" "Could not reach the headset. Turn it on, disconnect it from your phone, and tap it again."
+		exit 1
+	}
+fi
+
+mac_node="$(echo "$addr" | tr '[:upper:]' '[:lower:]' | tr ':' '_')"
+for _ in $(seq 1 25); do
+	sleep 0.4
+	id="$(wpctl status | awk -v mac="$mac_node" '
+		/Sinks:/ { sinks = 1; next }
+		sinks && /Sources:/ { exit }
+		sinks && index(tolower($0), mac) {
+			line = $0
+			sub(/^[^0-9*]*/, "", line)
+			sub(/^\*[[:space:]]*/, "", line)
+			sub(/\..*/, "", line)
+			print line
+			exit
+		}
+	')"
+	if [[ -n "$id" ]]; then
+		exec "$HOME/.local/bin/audio-use-sink" "$id"
+	fi
+done
+
+notify-send -a audio "Audio" "Headset link came up, but the audio profile was rejected. Power-cycle the Zone Vibe and disconnect it from your phone, then tap it again."
+exit 1

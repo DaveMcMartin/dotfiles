@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Make a PipeWire sink the default and move playback that is already running.
+set -euo pipefail
+
+id="${1:-}"
+name="${2:-}"
+
+if [[ -z "$id" ]]; then
+	echo "usage: audio-use-sink <wpctl-id> [node-name]" >&2
+	exit 1
+fi
+
+wpctl set-default "$id"
+
+if [[ -n "$name" ]]; then
+	pactl list short sink-inputs | awk '{print $1}' | while read -r input; do
+		[[ -n "$input" ]] || continue
+		pactl move-sink-input "$input" "$name" || true
+	done
+fi

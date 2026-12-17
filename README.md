@@ -1,1 +1,1 @@
-These are my dotfiles.
+These are my dotfiles, shared between macOS and Linux.

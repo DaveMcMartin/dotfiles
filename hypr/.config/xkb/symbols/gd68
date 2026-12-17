@@ -1,0 +1,13 @@
+// DarkFlash GD68. us(altgr-intl), with the #/~ keycap (xkb <BKSL>).
+// That board has no backtick key: Esc is Escape, and Fn+Esc does not send `.
+// The tilde accent therefore lives on the key that is already labeled ~.
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    include "us(altgr-intl)"
+    name[Group1] = "English (GD68, AltGr intl.)";
+
+    // #  ~  dead tilde  \
+    key <BKSL> { [ numbersign, asciitilde, dead_tilde, backslash ] };
+    // Keep | reachable: Right Alt+Shift+/
+    key <AB10> { [ slash, question, questiondown, bar ] };
+};

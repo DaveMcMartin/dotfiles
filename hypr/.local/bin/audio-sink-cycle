@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Cycle PipeWire sinks. If the monitor is the only sink, connect a paired
+# Bluetooth headset or phone and switch to it when its sink appears.
+set -euo pipefail
+
+sink_rows() {
+	wpctl status | awk '
+		/Sinks:/ { sinks = 1; next }
+		sinks && /Sources:/ { exit }
+		sinks && /[0-9]+\./ {
+			line = $0
+			current = (line ~ /\*/) ? "1" : "0"
+			sub(/^[^0-9*]*/, "", line)
+			sub(/^\*[[:space:]]*/, "", line)
+			id = line
+			sub(/\..*/, "", id)
+			name = line
+			sub(/^[0-9]+\.[[:space:]]*/, "", name)
+			sub(/[[:space:]]*\[vol:.*/, "", name)
+			print current "\t" id "\t" name
+		}
+	'
+}
+
+use_sink() {
+	local id="$1"
+	local node
+	node="$(pw-cli info "$id" 2>/dev/null | awk -F'"' '/node.name = / { print $2; exit }')"
+	"$HOME/.local/bin/audio-use-sink" "$id" "$node"
+}
+
+mapfile -t rows < <(sink_rows)
+if ((${#rows[@]} == 0)); then
+	notify-send -a audio "Audio" "No outputs found"
+	exit 1
+fi
+
+current_index=-1
+ids=()
+for i in "${!rows[@]}"; do
+	IFS=$'\t' read -r current id _ <<<"${rows[$i]}"
+	ids+=("$id")
+	if [[ "$current" == "1" ]]; then
+		current_index=$i
+	fi
+done
+
+if ((${#ids[@]} > 1)); then
+	next=$(((current_index + 1) % ${#ids[@]}))
+	use_sink "${ids[$next]}"
+	exit 0
+fi
+
+# Only the monitor (or another single sink) is up. Connect a paired audio device.
+mapfile -t paired < <(bluetoothctl devices Paired | awk '{print $2}')
+target=""
+label=""
+for addr in "${paired[@]}"; do
+	info="$(bluetoothctl info "$addr" 2>/dev/null || true)"
+	[[ "$info" == *"Connected: yes"* ]] && continue
+	if [[ "$info" == *"Icon: audio"* || "$info" == *"Audio Sink"* || "$info" == *"Headset"* || "$info" == *"Handsfree"* ]]; then
+		target="$addr"
+		label="$(sed -n 's/^[[:space:]]*Alias: //p; s/^[[:space:]]*Name: //p' <<<"$info" | head -1)"
+		break
+	fi
+done
+
+if [[ -z "$target" ]]; then
+	notify-send -a audio "Audio" "Only one output, and no paired Bluetooth audio device to connect"
+	exit 0
+fi
+
+if "$HOME/.local/bin/audio-bt-connect" "$target"; then
+	notify-send -a audio "Audio" "Using ${label:-$target}"
+	exit 0
+fi
+notify-send -a audio "Audio" "Could not connect ${label:-$target}"
+exit 1

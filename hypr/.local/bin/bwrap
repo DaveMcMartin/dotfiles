@@ -1,0 +1,5 @@
+#!/bin/sh
+# pam_systemd puts CAP_WAKE_ALARM in this session's ambient set. bubblewrap
+# exits immediately if it inherits any capability ("Unexpected capabilities
+# but not setuid"), and glycin then aborts GTK apps such as Thunar.
+exec /usr/bin/setpriv --ambient-caps -all --inh-caps -all -- /usr/bin/bwrap "$@"

@@ -1,0 +1,17 @@
+/* Catppuccin Mocha — blue accent, same palette as Waybar and hyprtoolkit. */
+configuration {
+    modes: "drun,window";
+    font: "Noto Sans 13";
+    show-icons: true;
+    icon-theme: "Adwaita";
+    terminal: "ghostty";
+    drun-display-format: "{name}";
+    window-format: "{t}";
+    hover-select: true;
+    display-drun: "Apps";
+    display-window: "Windows";
+    matching: "fuzzy";
+    cycle: true;
+}
+
+@theme "catppuccin-mocha"
