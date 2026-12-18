@@ -2,7 +2,13 @@ set nocompatible
 set hidden
 set mouse=a
 set backspace=indent,eol,start
-set clipboard=unnamedplus
+
+if has('macunix')
+  set clipboard=unnamed
+else
+  set clipboard=unnamedplus
+endif
+
 set noswapfile
 set undofile
 set undodir=~/.cache/vim/undo//
