@@ -32,6 +32,7 @@ tooltip label {
 #memory,
 #pulseaudio,
 #bluetooth,
+#custom-vpn,
 #custom-kb-usb,
 #custom-kb-gd68,
 #custom-notifications,
@@ -131,6 +132,22 @@ tooltip label {
   color: #6c7086;
 }
 
+#custom-vpn.connected {
+  color: #a6e3a1;
+}
+
+#custom-vpn.connecting {
+  color: #f9e2af;
+}
+
+#custom-vpn.failed {
+  color: #f38ba8;
+}
+
+#custom-vpn.disconnected {
+  color: #6c7086;
+}
+
 #custom-notifications.unread {
   color: #89b4fa;
 }
@@ -154,6 +171,7 @@ tooltip label {
   color: #6c7086;
 }
 
+#custom-vpn:hover,
 #custom-kb-usb:hover,
 #custom-kb-gd68:hover,
 #custom-notifications:hover,
