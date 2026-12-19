@@ -15,7 +15,6 @@
     "memory",
     "pulseaudio",
     "bluetooth",
-    "custom/vpn",
     "custom/kb-usb",
     "custom/kb-gd68",
     "custom/notifications",
@@ -57,7 +56,7 @@
   "tray": {
     "icon-size": 16,
     "spacing": 6,
-    "show-passive-items": false
+    "show-passive-items": true
   },
 
   "cpu": {
@@ -102,23 +101,6 @@
     "tooltip-format-enumerate-connected": "{device_alias}",
     "on-click": "setpriv --ambient-caps -all --inh-caps -all -- blueman-manager",
     "on-click-right": "bluetoothctl power toggle"
-  },
-
-  "custom/vpn": {
-    "exec": "sh -c '$HOME/.local/bin/vpn-status'",
-    "return-type": "json",
-    "interval": 2,
-    "signal": 9,
-    "tooltip": true,
-    "format": "{icon}{text}",
-    "format-icons": {
-      "connected": "\uf023",
-      "connecting": "\uf110",
-      "failed": "\uf071",
-      "disconnected": "\uf023"
-    },
-    "on-click": "sh -c '$HOME/.local/bin/vpn-status toggle'",
-    "on-click-right": "nm-connection-editor"
   },
 
   "custom/kb-usb": {
